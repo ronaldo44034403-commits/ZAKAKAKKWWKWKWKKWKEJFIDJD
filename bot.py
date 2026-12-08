@@ -10,6 +10,12 @@ import server
 from config import (BOT_TOKEN, TON_WALLET, ADMIN_ID, TARIFFS, TARIFF_DAYS, PROFESSIONS)
 from payments import find_payment
 
+if ":" not in BOT_TOKEN:
+    raise SystemExit(
+        "BOT_TOKEN не задан или неверный (нет двоеточия). "
+        "На Render: Environment -> BOT_TOKEN = 123456789:AAH... (без кавычек и пробелов)"
+    )
+
 bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML")
 esc = html.escape
 
@@ -344,9 +350,7 @@ def run_cmd(m):
 
 
 if __name__ == "__main__":
-    if not BOT_TOKEN:
-        raise SystemExit("Задайте переменную окружения BOT_TOKEN")
     db.init()
-    server.start()
+    server.start()  # мини-сервер: слушает $PORT, GET / отвечает ok, POST /run запускает scripts/*.py
     print("ZAKAZUZ запущен")
     bot.infinity_polling(skip_pending=True)
