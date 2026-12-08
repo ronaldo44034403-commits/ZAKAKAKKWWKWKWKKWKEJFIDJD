@@ -1,6 +1,6 @@
 import os
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip().strip("'\"").strip()
+BOT_TOKEN = (os.getenv("BOT_TOKEN") or "9093495529:AAFVX3fVVUsOrAS8pIfUZxfwVDOLkMLgZ1k").strip().strip("'\"").strip()
 TON_WALLET = os.getenv("TON_WALLET", "UQB6JwfJy7S064pjFIb5fv05AyWmGWmOwCCnO49KXNg3st9q")
 TONCENTER_API_KEY = os.getenv("TONCENTER_API_KEY", "")  # необязательно, но с ключом лимиты выше
 ADMIN_ID = int(os.getenv("ADMIN_ID", "0") or 0)
